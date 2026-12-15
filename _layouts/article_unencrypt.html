@@ -45,8 +45,10 @@ layout: default
         <div id="related-posts-container" class="related-articles-section related-posts-container"></div>
     </div>
 
+    {% if page.toc != false %}
     <section id="toc-container" class="toc-container"></section>
     <script src="{{ '/assets/js/toc.js' | relative_url }}"></script>
+    {% endif %}
     <script src="{{ '/assets/js/recommend.js' | relative_url }}"></script>
 </div>
 

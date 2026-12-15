@@ -1,38 +1,23 @@
 ---
 layout: article_unencrypt
-title: 有监督学习
+title: 线性模型
 tags:
   - 学术
   - 学习笔记
   - 机器学习(ML)
 date: 2025-08-16
 featured_image: /assets/images/gradient-descent.png
-excerpt: 有监督学习(Supervised Learning)是机器学习中的一种类别，输入数据包括 特征(x) 和 标签(y)
+excerpt: 线性模型是有监督学习中最基础的参数化模型，通过特征的线性组合完成回归与分类任务，包括线性回归、逻辑回归以及常见的分类损失函数。
 math: true
 ---
-有监督学习(Supervised Learning)是机器学习中的一种类别，输入数据包括 特征(x) 和 标签(y)，主要分为 **回归** 和 **分类** 两类。 
-
-## 数据预处理
-当数据有多个特征时，为了避免量纲差异造成某个特征占据主导地位，会进行**特征缩放**。一种常见的方法是**标准化**(Standardization)。
-### 标准化
-标准化的目标是将特征变为均值为0，方差为1的分布。
-
-$$
-x'=\dfrac{x-\mu}{\sigma}
-$$
-
-其中 $x$ 为原始特征值，$\mu$ 为平均数，$\sigma$ 为样本标准差。
+线性模型是[有监督学习](ML_Basic)中最基础的参数化模型，通过输入特征的线性组合 $\boldsymbol{w}^T\boldsymbol{x}+b$（结合可选映射函数）完成**回归**和**分类**任务。
 
 ## 训练过程
 
-1. 确定初始 $\boldsymbol{w},b$ 的值
-2. 计算成本函数（Cost）。
-<div class="callout note" title="正则化">
-<p>为了防止过拟合，可以在成本函数中添加 $L_2$ 正则项 $\displaystyle\lambda\sum w^2$ ($\lambda$称为正则化率)。这样处理可以减小较高次数的项的系数。</p>
-</div>
-
-3. 利用[梯度下降](gradient-descent)更新 $\boldsymbol{w},b$ 
-4. 重复步骤2~3若干次，得到最终 $\boldsymbol{w},b$ 的值
+1. 对输入特征进行[数据预处理](ML_Basic)（如标准化或归一化），并确定初始 $\boldsymbol{w}, b$。
+2. 计算成本函数（Cost）；为防止过拟合，可结合[正则化](ML_Basic)（如 $L_2$ 正则项）。
+3. 利用[梯度下降与优化器](Gradient_Descent)更新 $\boldsymbol{w}, b$。
+4. 重复步骤 2~3 若干次，得到最终参数。
 
 ## 线性回归
 ### 预测公式
@@ -42,12 +27,6 @@ $$
 <p>可以利用多项式组合自行创造一些新的特征，如 $x_1^2, x_2x_3$ 等，从而达到形式上的非线性拟合</p>
 </div>
 
-### 成本函数
-线性回归的成本函数一般采用<mark>均方误差公式</mark>(其中 $m$ 为样本量)：
-
-$$
-cost=\dfrac{1}{2m}\sum (y-\hat{y})^2
-$$
 
 ## 逻辑回归
 
@@ -66,7 +45,7 @@ $$
 \hat{y}=\dfrac{1}{1+e^{-(\boldsymbol{w}^T\boldsymbol{x}+b)}}
 $$
 
-- 对于[多元分类任务](nn-basic#heading-2)，通常采用神经网络架构，映射函数主要采用Sigmoid函数的推广形式：Softmax函数。
+- 对于[多元分类任务](NN_Basic)，通常采用神经网络架构，映射函数主要采用Sigmoid函数的推广形式：Softmax函数。
 
 ---
 
@@ -88,7 +67,16 @@ $$
 
 ---
 
-### 成本函数
+## 成本函数
+
+### 均方误差
+线性回归的成本函数一般采用<mark>均方误差公式</mark>(其中 $m$ 为样本量)：
+
+$$
+cost=\dfrac{1}{2m}\sum (y-\hat{y})^2
+$$
+
+### 对数损失函数（交叉熵）
 
 逻辑回归一般采用<mark>对数损失函数</mark>(交叉熵损失函数)，形式为：
 
@@ -159,4 +147,27 @@ $$
 $$
 J(w) = -\ell(w) = \sum_{i=1}^m \left[ -y_i \log \hat{y}_i - (1 - y_i) \log (1 - \hat{y}_i) \right]
 $$
+</div>
+
+### 多分类 SVM Loss（Hinge Loss）
+
+除了对数损失函数，在线性分类器和[支持向量机](SVM)中还常采用<mark>多分类折页损失函数</mark>（Multiclass Hinge Loss / SVM Loss）。它直接使用原始类别分数向量 $\boldsymbol{z}$，无需通过 Softmax 转换为概率分布：
+
+$$
+loss = \sum_{j \neq y} \max(0,\; z_j - z_y + \Delta)
+$$
+
+$$
+cost = \dfrac{1}{m}\sum loss
+$$
+
+其中 $z_y$ 为真实类别的得分，$z_j$ 为其他错误类别的得分，$\Delta$ 为安全间隔（Margin，通常取 $\Delta = 1$）。
+
+该损失函数的直观含义是希望真实类别的得分至少比每个错误类别高出 $\Delta$：当 $z_y \ge z_j + \Delta$ 时，该项损失为 $0$；否则产生线性增长的损失。
+
+<div class="callout note" title="与对数损失（交叉熵）的对比">
+<ul>
+<li><strong>对数损失（交叉熵）</strong>关注<strong>概率分布</strong>（通过 Softmax），即使样本已被正确分类，仍会持续推动真实类别的概率趋近于 1。</li>
+<li><strong>SVM Loss</strong>关注<strong>分类间隔</strong>，只要真实类别得分超过其他错误类别一个安全间隔 $\Delta$，损失即归零，不再继续调整已经“足够安全”的样本。</li>
+</ul>
 </div>

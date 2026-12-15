@@ -26,7 +26,7 @@ $$ P(c\mid\boldsymbol{x}) = \frac{P(\boldsymbol{x}\mid c)P(c)}{P(\boldsymbol{x})
 <div class="callout tip" title="似然和类条件概率的区别">
 <ul>
 <li><strong>类条件概率 (Class-Conditional Probability)：</strong>类别 $c$ 已知，特征 $\boldsymbol{x}$ 未知。表示 如果已经确定了样本属于类别 $c$，那么它表现出特征 $\boldsymbol{x}$ 的概率有多大。</li>
-<li><strong>似然 (Likelihood)：</strong>特征 $\boldsymbol{x}$ 已知，类别 $c$ 未知。表示 如果观察到某样本具有特征 $\boldsymbol{x}$ ，其属于类别 $c$ 的可能性有多大。</li>
+<li><strong>似然 (Likelihood)：</strong>特征 $\boldsymbol{x}$ 已知，类别 $c$ 未知。表示 在观测到 $x$ 后，假设样本属于类别 $c$ 对当前观测结果的支持程度有多大</li>
 </ul>
 </div>
 
@@ -47,6 +47,34 @@ $$ P(\boldsymbol{x}\mid c) = P(x_1, x_2, ..., x_d \mid c) = \prod_{i=1}^{d} P(x_
 代入贝叶斯定理，朴素贝叶斯分类器（Naive Bayes Classifier）)的目标函数变为：
 
 $$ h_{nb}(\boldsymbol{x}) = \arg\max_{c \in Y} P(c) \prod_{i=1}^{d} P(x_i \mid c) $$
+
+<div class="callout example" title="Example" markdown="1">
+
+
+根据“打喷嚏”和“头痛”判断病人是否“感冒”。现有 6 条历史记录：
+
+| 编号 | 打喷嚏 | 头痛 | 是否感冒 |
+| :---: | :---: | :---: | :---: |
+| 1 | 是 | 是 | **是** |
+| 2 | 是 | 是 | **是** |
+| 3 | 否 | 是 | **是** |
+| 4 | 是 | 否 | **否** |
+| 5 | 否 | 是 | **否** |
+| 6 | 否 | 否 | **否** |
+
+现有一位新病人：**打喷嚏=是，头痛=是**，按朴素贝叶斯目标函数计算两类得分：
+
+1. **先验概率：** $P(\text{感冒}=\text{是}) = \dfrac{3}{6} = 0.5$，$P(\text{感冒}=\text{否}) = \dfrac{3}{6} = 0.5$。
+2. **类条件概率：**
+   - 感冒=是（编号 1, 2, 3）：$P(\text{打喷嚏}=\text{是} \mid \text{感冒}=\text{是}) = \dfrac{2}{3}$，$P(\text{头痛}=\text{是} \mid \text{感冒}=\text{是}) = \dfrac{3}{3} = 1$
+   - 感冒=否（编号 4, 5, 6）：$P(\text{打喷嚏}=\text{是} \mid \text{感冒}=\text{否}) = \dfrac{1}{3}$，$P(\text{头痛}=\text{是} \mid \text{感冒}=\text{否}) = \dfrac{1}{3}$
+3. 计算得分：
+   - 感冒：$\textcolor{red}{p_1=P(\text{感冒}=\text{是})\cdot P(\text{打喷嚏}=\text{是} \mid \text{感冒}=\text{是})\cdot P(\text{头痛}=\text{是} \mid \text{感冒}=\text{是})}=0.5 \times \dfrac{2}{3} \times 1 = \dfrac{1}{3} \approx 0.333$
+   - 没感冒：$p_2=0.5 \times \dfrac{1}{3} \times \dfrac{1}{3} = \dfrac{1}{18} \approx 0.056$
+
+因为 $0.333 > 0.056$，模型判定该病人**感冒**。
+
+</div>
 
 <div class="callout note" title="极大似然估计">
 <p>使用 <strong>极大似然估计</strong> （Maximum Likelihood Estimation, MLE）计算公式（1）中的 $P( \boldsymbol{x} \mid c)$。</p>

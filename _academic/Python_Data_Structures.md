@@ -3,16 +3,16 @@ layout: article_unencrypt
 title: Python 数据结构
 tags:
   - 学术
-  - 学术笔记
+  - 编程笔记
   - Python
 date: 2026-10-28
-featured_image: /assets/images/default.webp
+featured_image: /assets/images/program.jpg
 excerpt: 介绍Python常用数据结构。
 ---
 
 ## Python数据结构性质
 
-- **可变性**：对象能否原地修改；给变量重新赋值不等于修改原对象。
+- **可变性**：对象能否原地修改。
 
 - **可哈希性**：对象能否作为普通字典的键或集合的元素。
 
@@ -27,8 +27,6 @@ excerpt: 介绍Python常用数据结构。
 | `set` | 可变 | 不可哈希 |
 
 </div>
-
-元组不可变，不代表内部引用的列表也不可变；字典的键必须可哈希，但值没有这一要求。
 
 ## 通用函数与操作
 
@@ -143,10 +141,7 @@ assert sorted(values, reverse=True) == [2, 2, 1]  # 结果是列表
 | `s.replace(old, new, count)` | 替换子串 | 返回字符串；省略 `count` 时替换全部 |
 | `s.split(sep)` | 按分隔符拆分 | 返回列表；省略 `sep` 时按连续空白拆分 |
 | `sep.join(parts)` | 用分隔符连接字符串 | 返回字符串；`parts` 中每个元素都必须是字符串 |
-| `s.strip()`、`s.lstrip()`、`s.rstrip()` | 去除两端、左端或右端空白 | 不删除字符串中间的空白 |
-| `s.startswith(prefix)`、`s.endswith(suffix)` | 检测前缀或后缀 | 返回布尔值 |
 | `s.lower()`、`s.upper()` | 大小写转换 | 返回字符串 |
-| `s.isalpha()`、`s.isdigit()` | 检测是否全为字母或数字字符 | 返回布尔值；空字符串返回 `False` |
 
 </div>
 
@@ -220,7 +215,6 @@ assert teams == {"A": ["Alice", "Bob"]}
 | `a.intersection(b)` | 交集 | 返回新集合 |
 | `a.difference(b)` | 差集 | 返回在 `a` 中但不在 `b` 中的元素集合 |
 | `a.issubset(b)`、`a.issuperset(b)` | 子集、超集判断 | 返回布尔值 |
-| `a.isdisjoint(b)` | 是否没有公共元素 | 返回布尔值 |
 
 </div>
 

@@ -36,6 +36,7 @@ exclude:
   - gemfiles/
   - Gemfile
   - Gemfile.lock
+  - serve.command
   - node_modules/
   - vendor/bundle/
   - vendor/cache/

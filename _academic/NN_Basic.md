@@ -25,17 +25,19 @@ $\boldsymbol{w},b$ 即是需要进行学习的参数。
 <p>通过激活函数进行非线性变换，神经网络能够进行更为复杂的拟合。(如使用ReLu函数时，结果为分段函数，每一段都是一个仿射函数)</p>
 </div>
 
+从整体结构来看，隐藏层负责对原始输入进行逐层非线性特征提取，而**神经网络的输出层相当于一个[线性模型](Linear_Models)**（直接基于最后一层提取出的特征输出回归值，或配合 Sigmoid / Softmax 与对应损失函数完成分类）。
+
 ## 学习过程
 
 - **前向传播**(Forward Propagation)：输入数据 $X$ 进入输入层，经过隐藏层的一系列计算（每个隐藏层执行 $\text{Output} = g(\boldsymbol{w^T}\cdot\text{Input}+b)$ ），在输出层的的每个神经元产生 $\hat{y}$  
-- 计算损失：将 $\hat{y}$ 和真实标签 $y$ 比较，通过损失函数计算损失
-- 梯度下降：利用反向传播(Backpropagation)计算出损失函数对于网络中每一个权重 $w$ 和偏置 $b$ 的梯度并更新
+- 计算损失：将 $\hat{y}$ 和真实标签 $y$ 比较，通过[损失函数](Linear_Models)计算损失
+- 梯度下降：利用反向传播(Backpropagation)计算出损失函数对于网络中每一个权重 $w$ 和偏置 $b$ 的梯度，再通过[梯度下降与优化器](Gradient_Descent)更新参数
 
 神经网络会循环以上步骤若干次。每一次循环，神经网络的参数都会被微调，使得它做出的预测越来越接近真实值。就这样，网络逐渐“学会”了如何从输入数据中提取模式并做出准确的预测。
 
 ### 反向传播
 
-对于每个神经元，我们需要通过[梯度下降](gradient-descent)更新 $\boldsymbol{w},b$ .因此，我们需要计算出$\dfrac{\partial J}{\partial \boldsymbol{w}},\dfrac{\partial J}{\partial b}$ .根据偏导数计算的链式法则，我们可以反向逐层计算([查看详细过程](https://g.co/gemini/share/ec47d1d49f39))，得到(上标代表层标号)
+对于每个神经元，我们需要通过[梯度下降与优化器](Gradient_Descent)更新 $\boldsymbol{w},b$ .因此，我们需要计算出$\dfrac{\partial J}{\partial \boldsymbol{w}},\dfrac{\partial J}{\partial b}$ .根据偏导数计算的链式法则，我们可以反向逐层计算([查看详细过程](https://g.co/gemini/share/ec47d1d49f39))，得到(上标代表层标号)
 
 $$\frac{\partial J}{\partial \boldsymbol{w}^i} = \delta^i \cdot (\boldsymbol{a}^{i-1})^T$$
 
@@ -82,9 +84,7 @@ class ScratchNN:
 
 #### Softmax
 
-$$
-\text{Softmax}(\boldsymbol{z}) = \dfrac{e^{\boldsymbol{z}-\max (\boldsymbol{z})}}{\sum e^{z_i}}
-$$
+原理与数值稳定化处理见[线性模型](Linear_Models)，代码实现如下：
 
 ```python
     def _softmax(self, z):
@@ -109,9 +109,7 @@ $$
 
 #### loss
 
-$$
-\text{loss}= -\dfrac{1}{N} \sum_{i=1}^{N} \log(\hat{y}_{i})
-$$
+多分类交叉熵损失公式见[线性模型](Linear_Models)，代码实现如下：
 
 ```python
     def loss(self, logits, labels): 
@@ -254,7 +252,7 @@ for i, (train_ids, val_ids) in enumerate(kfold.split(X_train)):
 ## 分类
 
 按网络结构，神经网络有以下几个主流类别。
-- [CNN (Convolutional Neural Network, 卷积神经网络)](CNN.html)
-- RNN (Recurrent Neural Network, 循环神经网络)
+- [CNN (Convolutional Neural Network, 卷积神经网络)](CNN)
+- [RNN (Recurrent Neural Network, 循环神经网络)](RNN)
 - GAN (Generative Adversarial Network, 生成对抗网络)
-- [Transformer](Transformer.html)
+- [Transformer](Transformer)

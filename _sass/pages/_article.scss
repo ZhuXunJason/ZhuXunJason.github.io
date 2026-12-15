@@ -388,6 +388,8 @@
             --_bg: var(--c-info-bg);
             --_border: var(--c-info-border);
             --_accent: var(--c-info-accent);
+            --_surface: var(--c-info-surface);
+            --_divider: var(--c-info-divider);
             padding: 1.1rem 1.25rem 1.1rem 3.25rem;
             margin: 1.75rem 0;
             border-radius: calc(var(--border-radius) - 2px);
@@ -401,20 +403,21 @@
             display: flex;
             flex-direction: column;
 
-            // callout 内无序列表：圆点避开左侧 ::before 图标块（占 2.7rem）
+            // callout 内列表：为项目符号保留足够的水平间距
             ul,
             ol {
                 padding-left: 2rem;
             }
 
             ul li::before {
-                left: -0.4rem;
+                left: -1.5rem;
             }
 
             &::after {
                 order: -1;
                 display: block;
                 font-weight: bold;
+                color: var(--_accent);
                 margin-bottom: 0.75rem;
                 font-size: 1.1em;
             }
@@ -435,10 +438,83 @@
                 color: var(--surface-ink);
             }
 
+            &:not(.problem) {
+                &::after {
+                    padding-bottom: 0.55rem;
+                    margin-bottom: 0.85rem;
+                    border-bottom: 1px dashed var(--_divider);
+                }
+
+                &[title]:not([title=""])::after {
+                    content: attr(title);
+                }
+
+                > p {
+                    margin: 0 0 0.75rem;
+                }
+
+                ol,
+                ul {
+                    margin: 0.75rem 0;
+
+                    li {
+                        margin-bottom: 0.45rem;
+                    }
+
+                    ul,
+                    ol {
+                        margin: 0.35rem 0 0.25rem;
+                    }
+                }
+
+                ol li::marker {
+                    color: var(--_accent);
+                    font-weight: 600;
+                }
+
+                ul li::before {
+                    color: var(--_accent);
+                }
+
+                table {
+                    margin: 0.9rem 0;
+                    font-size: 0.92rem;
+                    border-color: var(--_divider);
+
+                    th,
+                    td {
+                        padding: 0.55rem 0.85rem;
+                    }
+
+                    th {
+                        background: var(--_bg);
+                        border-bottom-color: var(--_divider);
+                    }
+
+                    tbody tr:nth-child(even) {
+                        background: var(--_surface);
+                    }
+
+                    tbody tr:hover {
+                        background: var(--_bg);
+                    }
+                }
+
+                > :first-child {
+                    margin-top: 0;
+                }
+
+                > :last-child {
+                    margin-bottom: 0;
+                }
+            }
+
             &.note {
                 --_bg: var(--c-info-bg);
                 --_border: var(--c-info-border);
                 --_accent: var(--c-info-accent);
+                --_surface: var(--c-info-surface);
+                --_divider: var(--c-info-divider);
 
                 &::before {
                     content: "\f05a";
@@ -446,11 +522,6 @@
 
                 &::after {
                     content: "Note";
-                    color: var(--_accent);
-                }
-
-                &[title]:not([title=""])::after {
-                    content: attr(title);
                 }
             }
 
@@ -458,6 +529,8 @@
                 --_bg: var(--c-tip-bg);
                 --_border: var(--c-tip-border);
                 --_accent: var(--c-tip-accent);
+                --_surface: var(--c-tip-surface);
+                --_divider: var(--c-tip-divider);
 
                 &::before {
                     content: "\f0eb";
@@ -465,11 +538,6 @@
 
                 &::after {
                     content: "Tip";
-                    color: var(--_accent);
-                }
-
-                &[title]:not([title=""])::after {
-                    content: attr(title);
                 }
             }
 
@@ -477,6 +545,8 @@
                 --_bg: var(--c-warn-bg);
                 --_border: var(--c-warn-border);
                 --_accent: var(--c-warn-accent);
+                --_surface: var(--c-warn-surface);
+                --_divider: var(--c-warn-divider);
 
                 &::before {
                     content: "\f071";
@@ -484,11 +554,102 @@
 
                 &::after {
                     content: "Warning";
-                    color: var(--_accent);
+                }
+            }
+
+            &.example {
+                --_bg: var(--c-example-bg);
+                --_border: var(--c-example-border);
+                --_accent: var(--c-example-accent);
+                --_surface: var(--c-example-surface);
+                --_divider: var(--c-example-divider);
+                background: linear-gradient(135deg, var(--_bg), rgba(var(--surface-glass-rgb), 0.24));
+
+                &::before {
+                    content: "\f0c3";
                 }
 
-                &[title]:not([title=""])::after {
-                    content: attr(title);
+                &::after {
+                    content: "Example";
+                }
+            }
+        }
+
+        // 题面、示例、双语言解答与分析作为一个完整的题目单元。
+        .callout.problem {
+            display: block;
+            min-width: 0;
+            padding: 1.4rem;
+            border: 1px solid var(--surface-border-strong);
+            border-left: 4px solid var(--brand);
+            background: var(--surface-2);
+            box-shadow: var(--shadow-soft);
+            font-size: 1rem;
+            line-height: 1.8;
+
+            &::before,
+            &::after {
+                display: none;
+                content: none;
+            }
+
+            > h3:first-child {
+                margin: 0 0 1.2rem;
+                padding-bottom: 0.8rem;
+                border-bottom: 1px solid var(--surface-border);
+                color: var(--c-heading);
+            }
+
+            h4 {
+                margin: 1.5rem 0 0.8rem;
+            }
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+
+            .problem-source {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.8rem;
+                font-size: 0.85rem;
+                text-align: left;
+                color: var(--c-text-3);
+
+                a {
+                    color: var(--c-link);
+                }
+            }
+
+            .problem-statement {
+                min-width: 0;
+                overflow-wrap: anywhere;
+
+                img {
+                    max-width: 100%;
+                    height: auto;
+                    display: block;
+                    margin: 1rem auto;
+                    border-radius: 6px;
+                }
+            }
+
+            .code-tabs,
+            .highlighter-rouge {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            @media (max-width: 600px) {
+                padding: 0.9rem;
+
+                > h3:first-child {
+                    font-size: 1.25rem;
+                }
+
+                .highlight pre {
+                    padding: 1rem;
                 }
             }
         }
@@ -574,7 +735,7 @@
 
             .highlight {
                 background-color: var(--code-bg);
-                box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.65), 0 8px 16px -18px rgba(0, 0, 0, 0.45);
+                box-shadow: var(--code-shadow);
                 padding: 3rem 0 0;
                 border-radius: var(--border-radius);
                 overflow-x: auto;
@@ -676,6 +837,8 @@
                 }
 
                 pre {
+                    box-shadow: none;
+                    background: transparent;
                     margin: 0;
                     padding: 1.5rem;
                     color: var(--code-text);

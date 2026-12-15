@@ -1,6 +1,6 @@
 ---
 layout: article_unencrypt
-title: 梯度下降
+title: 梯度下降与优化器
 tags:
   - 学术
   - 学习笔记
@@ -10,7 +10,7 @@ featured_image: /assets/images/gradient-descent.png
 excerpt: 梯度下降是机器学习的一种常用方法，目标是找到使成本函数最小的参数值
 math: true
 ---
-梯度下降法用于更新线性回归模型中的参数 ($\boldsymbol{w}, b$)，公式为
+梯度下降法用于更新参数化模型（如[线性模型](Linear_Models)、[神经网络](NN_Basic)等）中的参数 ($\boldsymbol{w}, b$)，公式为
 
 $$
 w'_i = w_i - \alpha \dfrac{\partial J(\boldsymbol{w}, b)}{\partial w_i},\quad

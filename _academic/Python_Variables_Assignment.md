@@ -3,10 +3,10 @@ layout: article_unencrypt
 title: Python 变量与赋值
 tags:
   - 学术
-  - 学习笔记
+  - 编程笔记
   - Python
 date: 2026-10-28
-featured_image: /assets/images/default.webp
+featured_image: /assets/images/program.jpg
 excerpt: 理解 Python 的名字绑定、赋值、函数传参与浅深拷贝。
 ---
 
@@ -14,13 +14,11 @@ excerpt: 理解 Python 的名字绑定、赋值、函数传参与浅深拷贝。
 
 **对象拥有身份、类型和值；变量名与对象建立绑定关系。** 一个对象可以同时被多个名字引用。
 
-`a = [1, 2]` 创建列表并将名字 `a` 绑定到它；`b = a` 则让 `b` 绑定到同一个列表，并没有复制列表。
-
 <div class="code-tabs" markdown="1">
 
 ```python
-a = [1, 2]
-b = a
+a = [1, 2] 							# 创建列表并将名字 a 绑定到它
+b = a										# 让 b 绑定到同一个列表（并没有复制列表）
 assert a is b
 
 b.append(3)             # 修改共享的列表
@@ -51,8 +49,6 @@ int main() {
 ```
 
 </div>
-
-要区分两类操作：
 
 - **修改对象（mutation）**：`b.append(3)`、`b[0] = 9`。
 - **重新绑定名字（rebinding）**：`b = [9]`，让 `b` 与另一个对象关联。
