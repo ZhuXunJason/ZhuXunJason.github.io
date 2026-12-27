@@ -6,33 +6,12 @@
 /* 玻璃容器（复刻 .articles-section 四件套 + 顶部高光线）
  * -------------------------------------------------- */
 .archive-section {
-    background: linear-gradient(180deg,
-        rgba(var(--surface-glass-rgb), .86) 0%,
-        rgba(var(--surface-glass-rgb), .72) 100%);
-    border: 1px solid var(--surface-border);
-    border-radius: calc(var(--border-radius) + 8px);
-    box-shadow: var(--shadow-strong);
+    @include glass-panel;
     padding: 2.5rem 2rem 2rem;
     margin: 2rem auto 3rem;
     max-width: 1180px;
-    position: relative;
-    overflow: hidden;
     animation: containerEnter .8s cubic-bezier(.22, 1, .36, 1) both;
     animation-delay: .1s;
-
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 1px;
-        background: linear-gradient(90deg,
-            transparent,
-            rgba(var(--focus-ring-rgb), .3) 22%,
-            rgba(var(--focus-ring-rgb), .12) 78%,
-            transparent);
-    }
 }
 
 /* 布局：左树右内容
@@ -147,13 +126,13 @@ li[aria-expanded="true"] > .archive-tree__row .archive-tree__expander i {
             rgba(var(--focus-ring-rgb), .14) 0%,
             rgba(var(--focus-ring-rgb), .08) 100%);
         border: 1px solid rgba(var(--focus-ring-rgb), .24);
-        color: var(--brand);
+        color: var(--c-link);
         font-weight: 600;
         box-shadow: 0 4px 12px -10px rgba(var(--focus-ring-rgb), .28);
 
         .archive-tree__count {
             background: rgba(var(--focus-ring-rgb), .2);
-            color: var(--brand);
+            color: var(--c-link);
         }
     }
 }

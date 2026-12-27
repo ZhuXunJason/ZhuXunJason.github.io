@@ -1,9 +1,9 @@
 /* TOC 容器 —— 紧凑无边框设计 */
 .toc-container {
     position: fixed;
-    left: 20px;
+    left: max(16px, calc(50% - 636px));
     top: 100px;
-    width: 200px;
+    width: 192px;
     max-height: calc(var(--vh, 1vh) * 100 - 120px);
     background: transparent;
     border: 0;
@@ -48,7 +48,7 @@
         }
     }
 
-    @media (max-width: 1200px) {
+    @media (max-width: 1260px) {
         display: none;
     }
 
@@ -203,7 +203,7 @@
             }
 
             &.active {
-                color: var(--brand);
+                color: var(--c-link);
                 font-weight: 600;
                 background: transparent;
 
@@ -226,7 +226,7 @@
     flex-direction: column;
     gap: .6rem;
 
-    @media (max-width: 1200px) {
+    @media (max-width: 1260px) {
         display: flex;
     }
 

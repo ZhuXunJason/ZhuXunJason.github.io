@@ -1,6 +1,28 @@
 /* SASS Mixins (扩展集)
 -------------------------------------------------- */
 
+@keyframes fluidDrift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    }
+
+    25% {
+        transform: translate3d(2%, -1%, 0) scale(1.035) rotate(.4deg);
+    }
+
+    50% {
+        transform: translate3d(-1%, 1.5%, 0) scale(1.06) rotate(.8deg);
+    }
+
+    75% {
+        transform: translate3d(1.2%, -0.8%, 0) scale(1.03) rotate(.4deg);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    }
+}
+
 /// 统一滚动条样式（WebKit）
 /// @param {String} $track - track 背景值
 /// @param {String} $thumb - thumb 背景值
@@ -25,34 +47,63 @@
     }
 }
 
-/// 流体背景层（::before blob + ::after swirl）
-/// @param {String} $drift-keyframe - drift 动画名
-/// @param {String} $drift-duration - drift 持续时间
-/// @param {String} $swirl-duration - swirl 持续时间
-@mixin fluid-background($drift-keyframe, $drift-duration, $swirl-duration) {
+/// 流体渐变背景层（移除被遮挡且耗费 GPU 的 swirl 层）
+/// @param {String} $drift-duration [var(--page-drift-duration, 66s)] - drift 持续时间
+/// @param {Boolean} $animate [true] - 是否启用持续漂移动画
+/// @param {Number} $z [-3] - 背景层 z-index
+@mixin fluid-background($drift-duration: var(--page-drift-duration, 66s), $animate: true, $z: -3) {
     &::before {
         content: '';
         position: fixed;
-        inset: 0;
-        background: radial-gradient(1450px 760px at 6% -10%, var(--blob1-color) 0%, transparent 64%),
-                    radial-gradient(980px 560px at 90% 16%, var(--blob2-color) 0%, transparent 56%),
-                    radial-gradient(760px 420px at 26% 84%, var(--blob3-color) 0%, transparent 52%),
-                    radial-gradient(1160px 620px at 104% 108%, var(--surface-overlay) 0%, transparent 72%),
-                    var(--page-bg-gradient);
+        inset: -12px;
+        background:
+            radial-gradient(1450px 760px at 6% -10%, var(--blob1-color) 0%, transparent 64%),
+            radial-gradient(980px 560px at 90% 16%, var(--blob2-color) 0%, transparent 56%),
+            radial-gradient(760px 420px at 26% 84%, var(--blob3-color) 0%, transparent 52%),
+            radial-gradient(1160px 620px at 104% 108%, var(--surface-overlay) 0%, transparent 72%),
+            linear-gradient(180deg, rgba(var(--surface-glass-rgb), .06), transparent 24%),
+            var(--page-bg-gradient);
         background-size: 220% 220%;
-        animation: #{$drift-keyframe} $drift-duration linear infinite;
-        z-index: -3;
-    }
-    &::after {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background: var(--swirl-colors);
-        mix-blend-mode: soft-light;
-        opacity: var(--page-swirl-opacity, 0.12);
-        animation: swirlRotate $swirl-duration linear infinite;
         pointer-events: none;
-        z-index: -4;
+        z-index: $z;
+
+        @if $animate {
+            animation: fluidDrift $drift-duration linear infinite;
+
+            @media (max-width: 768px) {
+                animation: none;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+    }
+}
+
+/// 玻璃拟态容器面板（首页文章区与归档区共用）
+@mixin glass-panel {
+    background: linear-gradient(180deg,
+        rgba(var(--surface-glass-rgb), .86) 0%,
+        rgba(var(--surface-glass-rgb), .72) 100%);
+    border: 1px solid var(--surface-border);
+    border-radius: calc(var(--border-radius) + 8px);
+    box-shadow: var(--shadow-strong);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg,
+            transparent,
+            rgba(var(--focus-ring-rgb), .3) 22%,
+            rgba(var(--focus-ring-rgb), .12) 78%,
+            transparent);
     }
 }
 

@@ -28,62 +28,14 @@ is_home: true
         <!-- 学术列表 -->
         <section id="list-academic" class="post-grid" aria-label="学术文章列表">
             {% for post in academic_posts %}
-            <a class="post-card" href="{{ post.url | relative_url }}">
-                <div class="post-img">
-                    <img src="{{ post.featured_image | default: '/assets/images/default.webp' | relative_url }}"
-                         alt="{{ post.title }}" loading="lazy" />
-                </div>
-                <div class="post-content">
-                    <div class="post-tags">
-                        {% if post.tags %}
-                        {% assign tag_list = post.tags | join: ',' | split: ',' %}
-                        {% for tag in tag_list %}
-                        {% assign trimmed = tag | strip %}
-                        {% assign cls = 'default' %}
-                        {% if trimmed contains '学术' or trimmed contains 'academic' %}{% assign cls = 'academic' %}
-                        {% elsif trimmed contains '生活' or trimmed contains 'life' %}{% assign cls = 'life' %}{% endif %}
-                        <span class="post-tag {{ cls }}">{{ trimmed }}</span>
-                        {% endfor %}
-                        {% else %}
-                        <span class="post-tag academic">学术</span>
-                        {% endif %}
-                    </div>
-                    <h3>{{ post.title }}</h3>
-                    <time class="post-date">{{ post.date | date: '%Y年%m月' }}</time>
-                    <p class="excerpt">{{ post.excerpt }}</p>
-                </div>
-            </a>
+            {% include post-card.html post=post default_tag="学术" %}
             {% endfor %}
         </section>
 
         <!-- 生活列表 -->
         <section id="list-life" class="post-grid hidden" aria-label="生活文章列表">
             {% for post in life_posts %}
-            <a class="post-card" href="{{ post.url | relative_url }}">
-                <div class="post-img">
-                    <img src="{{ post.featured_image | default: '/assets/images/default.webp' | relative_url }}"
-                        alt="{{ post.title }}" loading="lazy" />
-                </div>
-                <div class="post-content">
-                    <div class="post-tags">
-                        {% if post.tags %}
-                        {% assign tag_list = post.tags | join: ',' | split: ',' %}
-                        {% for tag in tag_list %}
-                        {% assign trimmed = tag | strip %}
-                        {% assign cls = 'default' %}
-                        {% if trimmed contains '学术' or trimmed contains 'academic' %}{% assign cls = 'academic' %}
-                        {% elsif trimmed contains '生活' or trimmed contains 'life' %}{% assign cls = 'life' %}{% endif %}
-                        <span class="post-tag {{ cls }}">{{ trimmed }}</span>
-                        {% endfor %}
-                        {% else %}
-                        <span class="post-tag life">生活</span>
-                        {% endif %}
-                    </div>
-                    <h3>{{ post.title }}</h3>
-                    <time class="post-date">{{ post.date | date: '%Y年%m月' }}</time>
-                    <p class="excerpt">{{ post.excerpt }}</p>
-                </div>
-            </a>
+            {% include post-card.html post=post default_tag="生活" %}
             {% endfor %}
         </section>
     </section>

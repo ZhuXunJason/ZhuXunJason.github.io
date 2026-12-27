@@ -16,7 +16,7 @@
     font-family: 'Kumbh Sans';
     src: url('../fonts/KumbhSans.woff2') format('woff2');
     /* 字体文件的路径 */
-    font-weight: 450;
+    font-weight: 100 900;
     font-style: normal;
     font-display: swap;
 }
@@ -39,7 +39,7 @@ h6 {
     font-weight: 600;
     line-height: 1.3;
     margin-bottom: 1rem;
-    color: var(--text-color);
+    color: var(--c-heading);
 }
 
 h1 {
@@ -59,12 +59,12 @@ h4 {
 }
 
 a {
-    color: var(--primary-color);
+    color: var(--c-link);
     text-decoration: none;
     transition: color .2s ease-in-out;
 
     &:hover {
-        color: var(--secondary-color);
+        color: var(--c-link-hover);
         text-decoration: none;
     }
 }
@@ -99,7 +99,7 @@ a {
 
     h1 {
         font-size: 2.2rem;
-        color: var(--primary-color);
+        color: var(--c-heading);
     }
 }
 

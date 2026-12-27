@@ -168,7 +168,7 @@
             for (const post of list) {
                 const postTags = Array.isArray(post.tags) ? post.tags : [];
                 const tagsHtml = postTags.length
-                    ? postTags.map(t => `<span class="post-tag ${getTagClass(t)}">${escapeHtml(t)}</span>`).join('')
+                    ? postTags.map((t, idx) => `<span class="post-tag ${getTagClass(t, idx, postTags.length)}">${escapeHtml(t)}</span>`).join('')
                     : '';
                 html += `
                     <a href="${escapeHtml(post.url)}" class="post-card">
@@ -176,9 +176,8 @@
                         <div class="post-content">
                             <div class="post-tags">${tagsHtml}</div>
                             <h3>${escapeHtml(post.title)}</h3>
-                            <time class="post-date">${escapeHtml(formatYearMonth(post.date))}</time>
+                            ${post.date ? `<time class="post-date">${escapeHtml(formatYearMonth(post.date))}</time>` : ''}
                             <p class="excerpt">${escapeHtml(post.excerpt || '')}</p>
-                            <div class="read-more">阅读更多 <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
                         </div>
                     </a>`;
             }

@@ -46,6 +46,7 @@ $$Y_k(i, j) = \sum_{c=0}^{C_{in}-1} \sum_{p=0} \sum_{q=0} \boldsymbol{X}(i+p, j+
 
 <div align="center">
 <img src="/assets/images/correlation.svg">
+<img src="/assets/images/correlation2.png">
 </div>
 
 将 $t$ 个卷积核的计算结果叠加，得到输出特征图。
@@ -62,6 +63,18 @@ $$Y_k(i, j) = \sum_{c=0}^{C_{in}-1} \sum_{p=0} \sum_{q=0} \boldsymbol{X}(i+p, j+
 - **Stride**
 
 卷积核在输入图像上滑动时，每次移动的像素距离。步长越大，提取的特征越稀疏，输出的特征图尺寸越小。
+
+**输出尺寸**：输出特征图维度为 $m_{out} \times m_{out} \times C_{out}$，其中空间尺寸为：
+
+$$
+    m_{out} = \left\lfloor \frac{m + 2p - n}{s} \right\rfloor + 1
+$$
+
+**参数量**：每个卷积核含 $n \times n \times C_{in}$ 个权重和 $1$ 个偏置，$C_{out}$ 个卷积核的总参数量为：
+
+$$
+    \text{参数量} = (n \times n \times C_{in} + 1) \times C_{out}
+$$
 
 
 ## 池化层

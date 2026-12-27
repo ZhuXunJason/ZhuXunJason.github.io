@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    const { escapeHtml, getTagClass, normalizeTag } = postUtils;
+    const { escapeHtml, formatYearMonth, getTagClass, normalizeTag } = postUtils;
 
     const tagsElement = document.querySelector('.post-tags');
     if (!tagsElement) return;
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const loadPosts = typeof window.loadBlogPostsData === 'function'
         ? window.loadBlogPostsData()
-        : fetch('/assets/json/posts.json').then(response => response.json());
+        : fetch('/assets/json/posts-meta.json').then(response => response.json());
 
     loadPosts
         .then(posts => {
@@ -45,11 +45,11 @@ document.addEventListener('DOMContentLoaded', function () {
                             <div class="post-img"><img src="${escapeHtml(post.image || "/assets/images/default.webp")}" alt="${escapeHtml(post.title)}" loading="lazy"></div>
                             <div class="post-content">
                                 <div class="post-tags">
-                                    ${postTags.map(tag => `<span class="post-tag ${getTagClass(tag)}">${escapeHtml(tag)}</span>`).join('')}
+                                    ${postTags.map((tag, idx) => `<span class="post-tag ${getTagClass(tag, idx, postTags.length)}">${escapeHtml(tag)}</span>`).join('')}
                                 </div>
                                 <h3>${escapeHtml(post.title)}</h3>
-                                <p class="excerpt">${escapeHtml(post.excerpt)}</p>
-                                <div class="read-more">阅读更多 <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
+                                ${post.date ? `<time class="post-date">${escapeHtml(formatYearMonth(post.date))}</time>` : ''}
+                                <p class="excerpt">${escapeHtml(post.excerpt || '')}</p>
                             </div>
                         </a>
                     `;

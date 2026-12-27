@@ -4,32 +4,15 @@
 /* 流体渐变背景（无图片，复用 about 页设计 token）
  * light / reading 两套主题已分别定义 blob / swirl / gradient 颜色
  * -------------------------------------------------- */
-body.home-page {
-    &::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: -3;
-        background:
-            radial-gradient(1450px 760px at 6% -10%, var(--blob1-color) 0%, transparent 64%),
-            radial-gradient(980px 560px at 90% 16%, var(--blob2-color) 0%, transparent 56%),
-            radial-gradient(760px 420px at 26% 84%, var(--blob3-color) 0%, transparent 52%),
-            radial-gradient(1160px 620px at 104% 108%, var(--surface-overlay) 0%, transparent 72%),
-            var(--page-bg-gradient);
-        background-size: 220% 220%;
-        animation: fluidDrift var(--page-drift-duration, 66s) linear infinite;
+body.home-page::before {
+    animation: fluidDrift var(--page-drift-duration, 66s) linear infinite;
+
+    @media (max-width: 768px) {
+        animation: none;
     }
 
-    &::after {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: -4;
-        background: var(--swirl-colors);
-        mix-blend-mode: soft-light;
-        opacity: var(--page-swirl-opacity, .12);
-        animation: swirlRotate var(--page-swirl-duration, 220s) linear infinite;
-        pointer-events: none;
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
     }
 }
 
@@ -62,7 +45,7 @@ body.home-page {
 }
 
 .switch button.active {
-    color: var(--brand);
+    color: var(--c-link);
     transform: translateY(-1px);
 }
 
@@ -84,12 +67,12 @@ body.home-page {
 }
 
 /* 全部文章入口（文章区块右上角）
- * 与 .post-card .read-more 同款文本链接风格：品牌色文字 + 箭头滑移
+ * 品牌色文字 + 箭头滑移
  * -------------------------------------------------- */
 .archive-link {
     position: absolute;
-    top: 1.8rem;
-    right: 1.6rem;
+    top: calc(2.5rem + 12px);
+    right: 2rem;
     z-index: 2;
     display: inline-flex;
     align-items: center;
@@ -97,7 +80,7 @@ body.home-page {
     padding: .25rem 0;
     font-size: .9rem;
     font-weight: 600;
-    color: var(--primary-color);
+    color: var(--c-link);
     background: none;
     border: 0;
     border-radius: 0;
@@ -111,7 +94,7 @@ body.home-page {
     }
 
     &:hover {
-        color: var(--secondary-color);
+        color: var(--c-link-hover);
         background: none;
         border: 0;
         box-shadow: none;
@@ -192,32 +175,12 @@ body.home-page {
 /* 文章容器包裹层（玻璃拟态）
  * -------------------------------------------------- */
 .articles-section {
-    background: linear-gradient(180deg,
-        rgba(var(--surface-glass-rgb), .86) 0%,
-        rgba(var(--surface-glass-rgb), .72) 100%);
-    border: 1px solid var(--surface-border);
-    border-radius: calc(var(--border-radius) + 8px);
-    box-shadow: var(--shadow-strong);
+    @include glass-panel;
     padding: 2.5rem 2rem 2rem;
     margin: 2rem auto 3rem;
     max-width: 1180px;
-    position: relative;
-    overflow: hidden;
-
-    /* 顶部高光线 */
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 1px;
-        background: linear-gradient(90deg,
-            transparent,
-            rgba(var(--focus-ring-rgb), .3) 22%,
-            rgba(var(--focus-ring-rgb), .12) 78%,
-            transparent);
-    }
+    animation: containerEnter .8s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: .2s;
 
     &__header {
         text-align: center;
@@ -245,12 +208,6 @@ body.home-page {
         margin-top: 2rem;
         gap: 1.5rem;
     }
-}
-
-/* 容器入场动画 */
-.articles-section {
-    animation: containerEnter .8s cubic-bezier(.22, 1, .36, 1) both;
-    animation-delay: .2s;
 }
 
 @keyframes containerEnter {

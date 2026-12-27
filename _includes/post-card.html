@@ -1,0 +1,58 @@
+{% assign card_post = include.post %}
+{% assign fallback_tag = include.default_tag %}
+{% if fallback_tag == nil or fallback_tag == '' %}
+    {% if card_post.collection == 'academic' %}
+        {% assign fallback_tag = '学术' %}
+    {% elsif card_post.collection == 'life' %}
+        {% assign fallback_tag = '生活' %}
+    {% endif %}
+{% endif %}
+{% assign tier2_names = '学习笔记|编程笔记|论文|转载|原创|notes|programming|papers|repost|original' | split: '|' %}
+<a class="post-card" href="{{ card_post.url | relative_url }}">
+    <div class="post-img">
+        <img src="{{ card_post.featured_image | default: '/assets/images/default.webp' | relative_url }}"
+             alt="{{ card_post.title | escape }}" loading="lazy">
+    </div>
+    <div class="post-content">
+        <div class="post-tags">
+            {% assign raw_tags = card_post.tags | join: ',' | strip %}
+            {% if raw_tags != '' %}
+                {% assign tag_list = raw_tags | split: ',' %}
+                {% assign tag_total = tag_list.size %}
+                {% for tag in tag_list %}
+                    {% assign trimmed_tag = tag | strip %}
+                    {% if trimmed_tag != '' %}
+                        {% assign tag_lookup = trimmed_tag | downcase %}
+                        {% assign tag_class = 'tier-3' %}
+                        {% if tag_lookup contains '学术' or tag_lookup contains 'academic' %}
+                            {% assign tag_class = 'academic' %}
+                        {% elsif tag_lookup contains '生活' or tag_lookup contains 'life' %}
+                            {% assign tag_class = 'life' %}
+                        {% elsif tier2_names contains tag_lookup %}
+                            {% assign tag_class = 'tier-2' %}
+                        {% elsif forloop.index0 == 1 and tag_total >= 3 %}
+                            {% assign tag_class = 'tier-2' %}
+                        {% endif %}
+                        <span class="post-tag {{ tag_class }}">{{ trimmed_tag }}</span>
+                    {% endif %}
+                {% endfor %}
+            {% elsif fallback_tag %}
+                {% assign fb_lookup = fallback_tag | downcase %}
+                {% assign fb_class = 'tier-3' %}
+                {% if fb_lookup contains '学术' or fb_lookup contains 'academic' %}
+                    {% assign fb_class = 'academic' %}
+                {% elsif fb_lookup contains '生活' or fb_lookup contains 'life' %}
+                    {% assign fb_class = 'life' %}
+                {% elsif tier2_names contains fb_lookup %}
+                    {% assign fb_class = 'tier-2' %}
+                {% endif %}
+                <span class="post-tag {{ fb_class }}">{{ fallback_tag }}</span>
+            {% endif %}
+        </div>
+        <h3>{{ card_post.title }}</h3>
+        {% if card_post.date %}
+        <time class="post-date" datetime="{{ card_post.date | date: '%Y-%m-%d' }}">{{ card_post.date | date: '%Y年%m月' }}</time>
+        {% endif %}
+        <p class="excerpt">{{ card_post.excerpt | strip_html | strip }}</p>
+    </div>
+</a>

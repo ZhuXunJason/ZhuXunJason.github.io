@@ -1,6 +1,19 @@
 (function () {
     if (window.BlogPostUtils) return;
 
+    const TIER2_TAGS = new Set([
+        '学习笔记',
+        '编程笔记',
+        '论文',
+        '转载',
+        '原创',
+        'notes',
+        'programming',
+        'papers',
+        'repost',
+        'original'
+    ]);
+
     function normalizeTag(tag) {
         return String(tag ?? '').trim().toLowerCase();
     }
@@ -14,18 +27,22 @@
             .replace(/'/g, '&#39;');
     }
 
-    function getTagClass(tag) {
+    function getTagClass(tag, index = -1, total = 0) {
         const lowerTag = normalizeTag(tag);
 
-        if (lowerTag === '学术' || lowerTag === 'academic') {
+        if (lowerTag.includes('学术') || lowerTag.includes('academic')) {
             return 'academic';
         }
 
-        if (lowerTag === '生活' || lowerTag === 'life') {
+        if (lowerTag.includes('生活') || lowerTag.includes('life')) {
             return 'life';
         }
 
-        return 'default';
+        if (TIER2_TAGS.has(lowerTag) || (index === 1 && total >= 3)) {
+            return 'tier-2';
+        }
+
+        return 'tier-3';
     }
 
     function formatYearMonth(dateString) {

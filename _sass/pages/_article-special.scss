@@ -2,6 +2,7 @@
 -------------------------------------------------- */
 
 .article-special {
+    @include fluid-background($animate: false, $z: -3);
     --rose: #e8788a;
     --rose-soft: #f4b5c0;
     --rose-deep: #c75d6f;
@@ -10,14 +11,15 @@
     --gold: #e8b86d;
     --gold-soft: #f0d4a0;
     --lavender: #c9a0e8;
+    --lavender-ink: #704596;
     --focus-ring: var(--rose);
     --focus-ring-rgb: 232, 120, 138;
     --primary-color: var(--rose);
     --secondary-color: var(--rose-deep);
     --brand: var(--rose);
     --brand-strong: var(--rose-soft);
-    --c-link: var(--rose-deep);
-    --c-link-hover: #a84d5d;
+    --c-link: #b4485a;
+    --c-link-hover: #8f3545;
     --c-accent: var(--rose);
     --signature-start: #ffd7df;
     --signature-mid: var(--rose);
@@ -47,6 +49,7 @@ html[data-theme="reading"] .article-special {
     --gold: #bf9153;
     --gold-soft: #d6bc8e;
     --lavender: #9c879d;
+    --lavender-ink: #5e4963;
     --focus-ring: var(--rose-deep);
     --focus-ring-rgb: 154, 92, 84;
     --primary-color: var(--rose-deep);
@@ -110,11 +113,17 @@ html[data-theme="reading"] .article-special {
 
 .article-special .article-content {
     h2 {
+        text-align: center;
+        padding-left: 0;
         background: linear-gradient(120deg, var(--rose-deep), var(--rose), var(--lavender));
         -webkit-background-clip: text;
         background-clip: text;
         border-bottom-color: rgba(var(--focus-ring-rgb), .20);
         color: transparent;
+
+        &::before {
+            display: none;
+        }
     }
 
     hr {
@@ -328,6 +337,10 @@ html[data-theme="reading"] .article-special .love-letter {
             height: 100%;
             display: block;
             object-fit: cover;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
             transition: transform .4s ease;
         }
 
@@ -352,34 +365,50 @@ html[data-theme="reading"] .article-special .love-letter {
 
 .article-special .article-divider {
     .divider-icon {
-        background: linear-gradient(135deg, var(--rose), var(--rose-deep));
-        box-shadow: 0 10px 18px -14px rgba(232, 120, 138, .48);
+        background: rgba(var(--focus-ring-rgb), .12);
+        border: 1px solid rgba(var(--focus-ring-rgb), .28);
+        color: var(--rose-deep);
+        box-shadow: none;
 
         &:hover {
-            box-shadow: 0 14px 24px -16px rgba(232, 120, 138, .58);
+            box-shadow: 0 6px 14px -10px rgba(232, 120, 138, .45);
         }
     }
 
     .divider-line {
-        background: linear-gradient(90deg, transparent 0%, var(--rose) 20%, var(--rose) 80%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, rgba(var(--focus-ring-rgb), .32) 30%, rgba(var(--focus-ring-rgb), .32) 70%, transparent 100%);
     }
 
     .divider-title {
-        color: var(--rose);
+        color: var(--rose-deep);
     }
 }
 
 .article-special .post-tag {
     &.life {
-        border-color: rgba(var(--focus-ring-rgb), .2);
+        border: 1px solid rgba(var(--focus-ring-rgb), .26);
         background: var(--rose-light);
-        color: var(--rose-deep);
+        color: var(--c-link);
     }
 
+    &.tier-2 {
+        border: 1px solid rgba(156, 118, 198, .32);
+        background: rgba(201, 160, 232, .16);
+        color: var(--lavender-ink);
+    }
+
+    &.tier-3,
     &.default {
-        border-color: rgba(201, 160, 232, .2);
-        background: rgba(201, 160, 232, .12);
-        color: var(--lavender);
+        border: 1px solid rgba(212, 160, 74, .38);
+        background: rgba(232, 184, 109, .18);
+        color: #8c5d19;
+    }
+}
+
+html[data-theme="reading"] .article-special .post-tag {
+    &.tier-3,
+    &.default {
+        color: #7a5320;
     }
 }
 

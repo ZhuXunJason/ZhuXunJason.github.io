@@ -3,38 +3,54 @@
 
 .footer {
     text-align: center;
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 1rem 2rem;
     margin-top: auto;
-    z-index: 1000;
+    position: relative;
+
+    &::before {
+        content: '';
+        display: block;
+        max-width: 960px;
+        height: 1px;
+        margin: 0 auto .5rem;
+        background: linear-gradient(90deg, transparent, var(--surface-border-strong) 25%, var(--surface-border-strong) 75%, transparent);
+    }
 }
 
 .copyright {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 1rem;
+    padding: .9rem 1rem 0;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    column-gap: 3rem;
-    row-gap: 1rem;
+    column-gap: 2.5rem;
+    row-gap: .85rem;
+
+    p {
+        margin: 0;
+        font-size: .875rem;
+        color: var(--c-text-3);
+    }
 }
 
 .footer-social {
     display: flex;
-    gap: 1rem;
+    gap: .85rem;
 
     a {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
         background: var(--surface-1);
         border: 1px solid var(--surface-border);
         color: var(--text-light);
-        transition: background-color .3s ease-in-out, border-color .3s ease-in-out, color .3s ease-in-out, transform .3s ease-in-out;
+        font-size: .92rem;
+        transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
 
         &:hover {
             background: var(--primary-color);

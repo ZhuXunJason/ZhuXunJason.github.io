@@ -6,25 +6,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let articles = [];
     let isIndexBuilt = false;
+    let indexLoadPromise = null;
     let searchTimeout = null;
 
     if (!searchInput || !resultsContainer || !postUtils) return;
 
     const { escapeHtml, formatYearMonth, getTagClass } = postUtils;
+    const searchContainer = searchInput.closest('.search-container');
 
-    // 从 /assets/json/posts.json 异步加载文章数据
-    function loadArticlesAsync() {
-        const loader = typeof window.loadBlogPostsData === 'function'
-            ? window.loadBlogPostsData()
-            : fetch('/assets/json/posts.json').then(response => response.json());
+    // 按需从 /assets/json/posts.json 懒加载全文搜索索引
+    function ensureArticlesLoaded() {
+        if (isIndexBuilt) {
+            return Promise.resolve(articles);
+        }
 
-        loader
+        if (indexLoadPromise) {
+            return indexLoadPromise;
+        }
+
+        const loader = typeof window.loadBlogSearchData === 'function'
+            ? window.loadBlogSearchData()
+            : fetch('/assets/json/posts.json').then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            });
+
+        indexLoadPromise = loader
             .then(data => {
                 if (!Array.isArray(data)) {
                     console.error('Search data is not an array:', typeof data);
                     articles = [];
                     isIndexBuilt = false;
-                    return;
+                    indexLoadPromise = null;
+                    return articles;
                 }
 
                 articles = data.filter(article => {
@@ -36,12 +52,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 isIndexBuilt = true;
+                return articles;
             })
             .catch(error => {
                 console.error('Error fetching or parsing articles data:', error);
                 articles = [];
                 isIndexBuilt = false;
+                indexLoadPromise = null;
+                return articles;
             });
+
+        return indexLoadPromise;
     }
 
     function escapeRegExp(text) {
@@ -168,8 +189,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (article.tags && article.tags.length > 0) {
                 // 显示所有标签，基于标签内容决定颜色
-                tagsHtml = article.tags.map(tag => {
-                    return `<span class="search-result-tag ${getTagClass(tag)}">${escapeHtml(tag)}</span>`;
+                tagsHtml = article.tags.map((tag, idx) => {
+                    return `<span class="search-result-tag ${getTagClass(tag, idx, article.tags.length)}">${escapeHtml(tag)}</span>`;
                 }).join('');
             }
 
@@ -228,9 +249,14 @@ document.addEventListener('DOMContentLoaded', () => {
             resultsContainer.innerHTML = `
                 <div class="search-result-item loading">
                     <div class="search-result-title">搜索索引正在加载...</div>
-                    <div class="search-result-snippet">请稍后再试</div>
+                    <div class="search-result-snippet">请稍候</div>
                 </div>`;
             showResults();
+            ensureArticlesLoaded().then(() => {
+                if (isIndexBuilt && searchInput.value.trim() === trimmedQuery) {
+                    performSearch(searchInput.value, isMobile);
+                }
+            });
             return;
         }
 
@@ -285,17 +311,21 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    // 页面加载时异步加载文章数据
-    loadArticlesAsync();
-
-    // 搜索功能事件监听
+    // 搜索功能事件监听（索引在用户首次交互搜索框时按需加载）
     const debouncedSearch = debounce(performSearch, 250);
+
+    if (searchContainer) {
+        searchContainer.addEventListener('pointerdown', () => {
+            ensureArticlesLoaded();
+        });
+    }
 
     searchInput.addEventListener('input', (e) => {
         debouncedSearch(e.target.value);
     });
 
     searchInput.addEventListener('focus', () => {
+        ensureArticlesLoaded();
         if (searchInput.value.trim()) {
             performSearch(searchInput.value);
         }

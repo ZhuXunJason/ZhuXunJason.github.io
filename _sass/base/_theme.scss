@@ -26,10 +26,26 @@ html[data-theme="light"] {
     --c-text-2: #35414d;
     --c-text-3: #5a6572;
     --c-text-4: #7c8793;
-    --c-link: #059669;
-    --c-link-hover: #047857;
+    --c-link: #0c7c66;
+    --c-link-hover: #0b6150;
     --c-code: #4b5563;
     --c-accent: #059669;
+
+    --tag-academic-bg: linear-gradient(135deg, rgba(37, 99, 235, .16), rgba(56, 189, 248, .14));
+    --tag-academic-border: rgba(37, 99, 235, .30);
+    --tag-academic-text: #1d4ed8;
+    --tag-life-bg: linear-gradient(135deg, rgba(16, 185, 129, .17), rgba(34, 199, 167, .14));
+    --tag-life-border: rgba(5, 150, 105, .30);
+    --tag-life-text: #047857;
+    --tag-t2-bg: rgba(124, 58, 237, .11);
+    --tag-t2-border: rgba(124, 58, 237, .26);
+    --tag-t2-text: #6d28d9;
+    --tag-t3-bg: rgba(245, 158, 11, .13);
+    --tag-t3-border: rgba(217, 119, 6, .28);
+    --tag-t3-text: #b45309;
+    --tag-default-bg: var(--tag-t3-bg);
+    --tag-default-border: var(--tag-t3-border);
+    --tag-default-text: var(--tag-t3-text);
 
     --text: var(--c-text-1);
     --muted: var(--c-text-3);
@@ -188,6 +204,22 @@ html[data-theme="reading"] {
     --c-code: #6e4d2f;
     --c-accent: #a36a43;
 
+    --tag-academic-bg: linear-gradient(135deg, rgba(59, 98, 155, .17), rgba(82, 130, 185, .13));
+    --tag-academic-border: rgba(59, 98, 155, .30);
+    --tag-academic-text: #2b4c7e;
+    --tag-life-bg: linear-gradient(135deg, rgba(67, 122, 87, .17), rgba(96, 148, 108, .13));
+    --tag-life-border: rgba(67, 122, 87, .30);
+    --tag-life-text: #2f6342;
+    --tag-t2-bg: rgba(132, 82, 163, .13);
+    --tag-t2-border: rgba(132, 82, 163, .28);
+    --tag-t2-text: #693b87;
+    --tag-t3-bg: rgba(201, 122, 43, .14);
+    --tag-t3-border: rgba(180, 105, 32, .28);
+    --tag-t3-text: #8f4e14;
+    --tag-default-bg: var(--tag-t3-bg);
+    --tag-default-border: var(--tag-t3-border);
+    --tag-default-text: var(--tag-t3-text);
+
     --text: var(--c-text-1);
     --muted: var(--c-text-3);
     --brand: #b97c52;
@@ -309,30 +341,6 @@ html[data-theme="reading"] {
     --about-icon-start: #e8c39d;
     --about-icon-end: #b97c52;
     --about-icon-fill: rgba(250, 244, 237, .08);
-}
-
-body {
-    color: var(--text);
-    line-height: 1.62;
-    background: var(--bg-color);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    color: var(--c-heading);
-}
-
-a {
-    color: var(--c-link);
-    transition: color .25s ease;
-}
-
-a:hover {
-    color: var(--c-link-hover);
 }
 
 small,

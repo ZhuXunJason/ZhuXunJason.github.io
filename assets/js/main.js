@@ -134,14 +134,14 @@ document.addEventListener('DOMContentLoaded', function () {
         const input = document.getElementById('search-input');
         if (!header || !wrap || !input) return;
         wrap.addEventListener('click', (e) => {
-            const small = matchMedia('(max-width:780px)').matches;
+            const small = matchMedia('(max-width: 768px)').matches;
             if (!small) return;
             if (header.classList.contains('is-searching') && e.target === input) return;
             header.classList.toggle('is-searching');
             if (header.classList.contains('is-searching')) setTimeout(() => input.focus(), 10); else input.value = '';
         });
         document.addEventListener('click', (e) => {
-            const small = matchMedia('(max-width:780px)').matches;
+            const small = matchMedia('(max-width: 768px)').matches;
             if (!small) return;
             if (!header.contains(e.target)) header.classList.remove('is-searching');
         });
@@ -229,11 +229,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (scrolled > scrollThreshold) {
                 header.classList.add('scrolled');
-                header.style.backdropFilter = 'blur(10px)';
             } else {
                 header.classList.remove('scrolled');
-                header.style.backdropFilter = '';
-                header.style.backgroundColor = '';
             }
         });
     }
@@ -536,7 +533,16 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    function initProblemBadges(root = document) {
+        const levelClasses = { '简单': 'is-easy', '中等': 'is-medium', '困难': 'is-hard' };
+        root.querySelectorAll('.problem-source > span').forEach(badge => {
+            const cls = levelClasses[badge.textContent.trim()];
+            if (cls) badge.classList.add(cls);
+        });
+    }
+
     window.initializeDynamicArticleContent = function initializeDynamicArticleContent(root = document) {
+        initProblemBadges(root);
         initCodeTabs(root);
         initCodeCopy(root);
         createFootnoteTooltips();

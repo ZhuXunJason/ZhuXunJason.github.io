@@ -2,16 +2,24 @@
     {% if page.tags %}
     {% assign tag_string = page.tags | join: ',' %}
     {% assign tag_list = tag_string | split: ',' %}
+    {% assign tag_total = tag_list.size %}
+    {% assign tier2_names = '学习笔记|编程笔记|论文|转载|原创|notes|programming|papers|repost|original' | split: '|' %}
     {% for tag in tag_list %}
     {% assign trimmed_tag = tag | strip %}
+    {% if trimmed_tag != '' %}
     {% assign tag_lookup = trimmed_tag | downcase %}
-    {% assign tag_class = 'default' %}
+    {% assign tag_class = 'tier-3' %}
     {% if tag_lookup contains '学术' or tag_lookup contains 'academic' %}
     {% assign tag_class = 'academic' %}
     {% elsif tag_lookup contains '生活' or tag_lookup contains 'life' %}
     {% assign tag_class = 'life' %}
+    {% elsif tier2_names contains tag_lookup %}
+    {% assign tag_class = 'tier-2' %}
+    {% elsif forloop.index0 == 1 and tag_total >= 3 %}
+    {% assign tag_class = 'tier-2' %}
     {% endif %}
     <span class="post-tag {{ tag_class }}">{{ trimmed_tag }}</span>
+    {% endif %}
     {% endfor %}
     {% endif %}
 </div>
