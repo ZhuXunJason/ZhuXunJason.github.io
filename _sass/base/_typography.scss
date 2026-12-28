@@ -80,8 +80,8 @@ a {
         content: '';
         position: absolute;
         width: 70px;
-        height: 3px;
-        background-color: var(--primary-color);
+        height: 2px;
+        background: linear-gradient(90deg, var(--brand), var(--c-link));
         bottom: 0;
         left: 50%;
         transform: translateX(-50%);
@@ -92,19 +92,26 @@ a {
 .page-header {
     /* 用于学术/生活等列表页的顶部标题 */
     text-align: center;
-    padding: 2rem 1rem 1.5rem;
+    padding: 1.75rem 1rem 0.75rem;
     background-color: transparent;
     position: relative;
     margin-top: 0;
 
     h1 {
-        font-size: 2.2rem;
+        font-size: clamp(1.65rem, 3vw, 2rem);
+        font-weight: 700;
+        letter-spacing: .02em;
         color: var(--c-heading);
     }
 }
 
+.category-section {
+    width: min(100% - 32px, 1120px);
+    margin: 0 auto 3rem;
+}
+
 @media (max-width: 768px) {
     .page-header {
-        margin-top: 2rem;
+        margin-top: 0.5rem;
     }
 }

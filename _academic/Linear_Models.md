@@ -6,7 +6,7 @@ tags:
   - 学习笔记
   - 机器学习(ML)
 date: 2025-08-16
-featured_image: /assets/images/gradient-descent.png
+featured_image: /assets/images/academic/linear-models.jpg
 excerpt: 线性模型是有监督学习中最基础的参数化模型，通过特征的线性组合完成回归与分类任务，包括线性回归、逻辑回归以及常见的分类损失函数。
 math: true
 ---

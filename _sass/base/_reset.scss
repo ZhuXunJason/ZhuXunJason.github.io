@@ -117,7 +117,16 @@ img {
     border-radius: var(--border-radius);
 }
 
-/* KaTeX display math overflow handling: 仅对块级公式添加底纹与横向滚动，避免污染行内公式 */
+/* KaTeX 行内与块级公式：行内轻柔底色不破坏基线，块级独立背景盒与横向滚动 */
+.katex {
+    background: var(--math-inline-bg);
+    padding: 0.08em 0.3em;
+    margin: 0 0.06em;
+    border-radius: 5px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
 .katex-display {
     max-width: 100%;
     overflow-x: auto;
@@ -125,19 +134,21 @@ img {
     /* 禁止纵向滚动条 */
     -webkit-overflow-scrolling: touch;
     -ms-overflow-style: -ms-autohiding-scrollbar;
-    padding: 0.5rem 0.75rem;
-    border-radius: 8px;
-    background: rgba(var(--border-color-rgb), 0.07);
-    margin: 1rem 0;
+    padding: 0.85rem 1.1rem;
+    border-radius: 10px;
+    background: var(--math-block-bg);
+    border: 1px solid var(--math-block-border);
+    margin: 1.25rem 0;
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-math-thumb) var(--scrollbar-math-track);
 
-    > .katex {
+    .katex {
         max-width: none;
         overflow: visible;
         padding: 0;
         margin: 0;
         background: none;
+        border-radius: 0;
     }
 
     @include scrollbar(var(--scrollbar-math-track), linear-gradient(180deg, var(--scrollbar-math-thumb), rgba(var(--focus-ring-rgb), .12)), var(--scrollbar-size-thin));

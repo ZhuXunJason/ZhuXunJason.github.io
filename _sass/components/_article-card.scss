@@ -44,22 +44,29 @@
         background: var(--tag-academic-bg);
         border-color: var(--tag-academic-border);
         color: var(--tag-academic-text);
-        font-weight: 650;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+        border-radius: 999px;
+        padding: .22rem .72rem;
+        font-weight: 600;
+        box-shadow: none;
     }
 
     &.life {
         background: var(--tag-life-bg);
         border-color: var(--tag-life-border);
         color: var(--tag-life-text);
-        font-weight: 650;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+        border-radius: 999px;
+        padding: .22rem .72rem;
+        font-weight: 600;
+        box-shadow: none;
     }
 
     &.tier-2 {
         background: var(--tag-t2-bg);
         border-color: var(--tag-t2-border);
         color: var(--tag-t2-text);
+        border-radius: 999px;
+        padding: .22rem .68rem;
+        font-weight: 550;
     }
 
     &.tier-3,
@@ -67,55 +74,31 @@
         background: var(--tag-t3-bg);
         border-color: var(--tag-t3-border);
         color: var(--tag-t3-text);
-        border-radius: 6px;
-        padding: .22rem .62rem;
-        font-weight: 550;
-
-        &::before {
-            content: '';
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: currentColor;
-            opacity: .75;
-            flex-shrink: 0;
-        }
+        border-radius: 999px;
+        padding: .22rem .66rem;
+        font-weight: 520;
     }
 }
 
 .post-card {
     position: relative;
-    background: linear-gradient(142deg, rgba(var(--surface-glass-rgb), .88), rgba(var(--surface-glass-rgb), .72));
+    background: var(--card-bg);
     border-radius: var(--border-radius);
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--light-shadow);
     border: 1px solid var(--surface-border);
     overflow: hidden;
     transition: transform .45s cubic-bezier(.22, 1, .24, 1), border-color .3s ease, box-shadow .35s ease, background .35s ease;
     display: flex;
     flex-direction: column;
 
-    &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(145deg, rgba(var(--focus-ring-rgb), .1), transparent 44%);
-        opacity: .2;
-        pointer-events: none;
-        transition: opacity .35s ease;
-    }
-
     &:hover {
-        transform: translateY(-6px);
+        transform: translateY(-4px);
         border-color: var(--surface-border-strong);
-        box-shadow: var(--shadow-strong);
-    }
-
-    &:hover::before {
-        opacity: .32;
+        box-shadow: var(--shadow-soft);
     }
 
     &:hover .post-img img {
-        transform: scale(1.05);
+        transform: scale(1.035);
     }
 
     &:hover .post-content h3 {
@@ -143,15 +126,16 @@
     }
 
     .post-content {
-        padding: 1.5rem;
+        padding: 1.35rem 1.4rem 1.45rem;
         flex-grow: 1;
         display: flex;
         flex-direction: column;
 
         h3 {
-            font-size: 1.25rem;
-            margin-bottom: .5rem;
-            line-height: 1.4;
+            font-size: 1.18rem;
+            font-weight: 660;
+            margin-bottom: .45rem;
+            line-height: 1.42;
             text-align: center;
             color: var(--c-heading);
             transition: color .25s ease;
@@ -169,27 +153,23 @@
     .post-date {
         display: block;
         text-align: center;
-        font-size: .82rem;
-        color: var(--text-light);
-        margin-bottom: .75rem;
+        font-size: .8rem;
+        color: var(--c-text-4);
+        margin-bottom: .7rem;
     }
 
     .excerpt,
     .post-content > p:not(.post-date) {
-        font-size: .9rem;
-        color: var(--text-light);
+        font-size: .88rem;
+        color: var(--c-text-3);
         margin-bottom: 0;
-        line-height: 1.65;
+        line-height: 1.68;
         display: -webkit-box;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 3;
         line-clamp: 3;
         overflow: hidden;
     }
-}
-
-.article-page .post-card {
-    background: linear-gradient(142deg, rgba(var(--surface-glass-rgb), .9), rgba(var(--surface-glass-rgb), .76));
 }
 
 @media (max-width:768px) {

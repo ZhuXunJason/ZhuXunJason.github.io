@@ -6,7 +6,7 @@ tags:
   - 学习笔记
   - 深度学习(DL)
 date: 2025-12-05
-featured_image: /assets/images/model.webp
+featured_image: /assets/images/academic/transformer.jpg
 excerpt: Transformer是一种采用注意力机制的深度学习架构
 math: true
 ---

@@ -6,7 +6,7 @@ tags:
   - 编程笔记
   - 算法
 date: 2026-10-29
-featured_image: /assets/images/program.jpg
+featured_image: /assets/images/academic/leetcode-algorithms.jpg
 excerpt: 围绕 Leetcode Hot 100 与 Interview 150 整理常见算法、和解题模板。
 math: true
 toc: true

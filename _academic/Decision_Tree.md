@@ -6,7 +6,7 @@ tags:
   - 学习笔记
   - 机器学习(ML)
 date: 2026-04-06
-featured_image: /assets/images/decision-tree.png
+featured_image: /assets/images/academic/decision-tree.jpg
 excerpt: 决策树（Decision Tree）是一种树形结构的监督学习算法，可以用于分类和回归任务。
 math: true
 ---

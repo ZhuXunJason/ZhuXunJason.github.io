@@ -6,7 +6,7 @@ tags:
   - 编程笔记
   - Python
 date: 2026-10-28
-featured_image: /assets/images/program.jpg
+featured_image: /assets/images/academic/python-data-structures.jpg
 excerpt: 介绍Python常用数据结构。
 ---
 

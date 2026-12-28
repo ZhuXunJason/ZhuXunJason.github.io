@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const storageKey = 'themePreference';
         const themeSequence = ['light', 'reading'];
         const themeMeta = {
-            light: { label: 'light', description: '绿色主题' },
+            light: { label: 'light', description: '晴空主题' },
             reading: { label: 'read', description: '暖纸read' }
         };
 

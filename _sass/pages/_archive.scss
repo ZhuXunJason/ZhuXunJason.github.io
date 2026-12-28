@@ -8,7 +8,7 @@
 .archive-section {
     @include glass-panel;
     padding: 2.5rem 2rem 2rem;
-    margin: 2rem auto 3rem;
+    margin: 1rem auto 3rem;
     max-width: 1180px;
     animation: containerEnter .8s cubic-bezier(.22, 1, .36, 1) both;
     animation-delay: .1s;
@@ -122,13 +122,11 @@ li[aria-expanded="true"] > .archive-tree__row .archive-tree__expander i {
     }
 
     &.active {
-        background: linear-gradient(180deg,
-            rgba(var(--focus-ring-rgb), .14) 0%,
-            rgba(var(--focus-ring-rgb), .08) 100%);
-        border: 1px solid rgba(var(--focus-ring-rgb), .24);
+        background: var(--pill-active-bg);
+        border: 1px solid var(--pill-active-border);
         color: var(--c-link);
         font-weight: 600;
-        box-shadow: 0 4px 12px -10px rgba(var(--focus-ring-rgb), .28);
+        box-shadow: none;
 
         .archive-tree__count {
             background: rgba(var(--focus-ring-rgb), .2);

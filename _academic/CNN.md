@@ -6,7 +6,7 @@ tags:
   - 学习笔记
   - 深度学习(DL)
 date: 2026-05-17
-featured_image: /assets/images/CNN.png
+featured_image: /assets/images/academic/cnn.jpg
 excerpt: 卷积神经网络 (Convolutional Neural Network, CNN) 是一种前馈神经网络，主要用于处理具有网格结构的数据（如图像、视频、音频）。
 math: true
 ---

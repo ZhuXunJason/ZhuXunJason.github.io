@@ -19,47 +19,38 @@
     position: relative;
     z-index: 1;
 
-    /* 使用调整后更透明的玻璃背景变量 */
-    background: linear-gradient(180deg, var(--page-container-bg), rgba(var(--surface-glass-rgb), .72));
+    /* 实心纯净阅读表面 */
+    background: var(--page-container-bg);
     border: 1px solid var(--page-container-border);
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow-strong), inset 0 1px 0 rgba(255, 255, 255, .05);
-
-    // 增强边框效果
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background:
-            linear-gradient(180deg, rgba(var(--focus-ring-rgb), .08), transparent 34%),
-            linear-gradient(135deg, rgba(var(--focus-ring-rgb), .06), transparent 58%);
-        border-radius: var(--border-radius);
-        z-index: -1;
-    }
+    border-radius: calc(var(--border-radius) + 4px);
+    box-shadow: var(--shadow-soft);
 
     .article-header {
         text-align: center;
-        margin-bottom: 2rem;
-        padding-bottom: 2rem;
-        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 2.25rem;
+        padding-bottom: 1.75rem;
+        border-bottom: 1px solid var(--surface-border);
 
         h1 {
-            font-size: 2.5rem;
+            font-size: clamp(1.85rem, 3.4vw, 2.35rem);
+            font-weight: 720;
+            letter-spacing: -0.015em;
             color: var(--c-heading);
-            margin-bottom: 1rem;
-            line-height: 1.3;
+            margin-bottom: 0.9rem;
+            line-height: 1.32;
         }
 
         .article-meta {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 2rem;
+            gap: 0.85rem;
             color: var(--text-light);
-            font-size: 0.9rem;
+            font-size: 0.86rem;
+
+            .divider {
+                opacity: 0.35;
+            }
 
             .meta-item {
                 display: flex;
@@ -131,27 +122,17 @@
         }
 
         h2 {
-            margin: 3.25rem 0 1.25rem;
+            margin: 3rem 0 1.2rem;
             text-align: left;
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             font-weight: 700;
+            letter-spacing: -0.01em;
             color: var(--c-heading);
             background: none;
             -webkit-background-clip: border-box;
             background-clip: border-box;
-            padding: 0 0 0.6rem 0.85rem;
+            padding: 0 0 0.55rem 0;
             border-bottom: 1px solid var(--surface-border);
-
-            &::before {
-                content: '';
-                position: absolute;
-                left: 0;
-                top: 0.18em;
-                bottom: 0.58em;
-                width: 4px;
-                border-radius: 999px;
-                background: linear-gradient(180deg, var(--brand), var(--c-link));
-            }
         }
 
         h3 {
@@ -230,21 +211,21 @@
 
         // 引用块样式
         blockquote {
-            margin: 2rem 0;
-            padding: 1.5rem;
-            background: linear-gradient(135deg, var(--c-quote-bg), rgba(var(--surface-glass-rgb), 0.16));
-            border-left: 4px solid var(--c-quote-border);
-            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin: 1.75rem 0;
+            padding: 1.05rem 1.35rem;
+            background: var(--c-quote-bg);
+            border-left: 3px solid var(--c-quote-border);
+            border-radius: 0 10px 10px 0;
             position: relative;
 
             &::before {
                 content: '"';
-                font-size: 4rem;
+                font-size: 2.4rem;
                 color: var(--c-quote-accent);
                 position: absolute;
-                top: -10px;
-                left: 15px;
-                opacity: 0.3;
+                top: -4px;
+                left: 12px;
+                opacity: 0.22;
                 font-family: serif;
             }
 
@@ -352,17 +333,17 @@
             --_accent: var(--c-info-accent);
             --_surface: var(--c-info-surface);
             --_divider: var(--c-info-divider);
-            padding: 1.15rem 1.35rem;
-            margin: 1.75rem 0;
-            border-radius: calc(var(--border-radius) - 2px);
+            padding: 1rem 1.25rem;
+            margin: 1.6rem 0;
+            border-radius: 10px;
             border: 1px solid var(--_divider);
-            border-left: 3.5px solid var(--_border);
-            background: linear-gradient(135deg, var(--_bg), rgba(var(--surface-glass-rgb), 0.48));
+            border-left: 3px solid var(--_border);
+            background: var(--_bg);
             position: relative;
             overflow: hidden;
-            box-shadow: 0 8px 20px -16px rgba(0, 0, 0, 0.12);
-            font-size: .95rem;
-            line-height: 1.8;
+            box-shadow: none;
+            font-size: .94rem;
+            line-height: 1.78;
             display: flex;
             flex-direction: column;
 
@@ -381,32 +362,32 @@
                 display: block;
                 font-weight: 650;
                 color: var(--_accent);
-                margin-bottom: 0.75rem;
-                font-size: 1.02em;
-                line-height: 1.45;
+                margin-bottom: 0.4rem;
+                font-size: 0.92rem;
+                line-height: 1.4;
             }
 
             &::before {
                 font-family: "Font Awesome 6 Free";
                 font-weight: 900;
                 position: absolute;
-                left: 1.35rem;
-                top: 1.15rem;
-                height: 1.42rem;
-                width: 1.2rem;
+                left: 1.2rem;
+                top: 1.02rem;
+                height: 1.3rem;
+                width: 1.1rem;
                 display: flex;
                 align-items: center;
                 justify-content: flex-start;
-                font-size: 0.96rem;
+                font-size: 0.88rem;
                 background: transparent;
                 color: var(--_accent);
             }
 
             &:not(.problem) {
                 &::after {
-                    padding: 0 0 0.55rem 1.55rem;
-                    margin-bottom: 0.85rem;
-                    border-bottom: 1px solid var(--_divider);
+                    padding: 0 0 0 1.45rem;
+                    margin-bottom: 0.4rem;
+                    border-bottom: 0;
                 }
 
                 &[title]:not([title=""])::after {
@@ -528,7 +509,6 @@
                 --_accent: var(--c-example-accent);
                 --_surface: var(--c-example-surface);
                 --_divider: var(--c-example-divider);
-                background: linear-gradient(135deg, var(--_bg), rgba(var(--surface-glass-rgb), 0.24));
 
                 &::before {
                     content: "\f0c3";
@@ -545,10 +525,11 @@
             display: block;
             min-width: 0;
             padding: 1.4rem;
-            border: 1px solid var(--surface-border-strong);
-            border-left: 4px solid var(--brand);
-            background: var(--surface-2);
-            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--surface-border);
+            border-left: 3px solid var(--brand);
+            background: var(--surface-3);
+            box-shadow: var(--light-shadow);
+            border-radius: 12px;
             font-size: 1rem;
             line-height: 1.8;
 
@@ -656,12 +637,12 @@
 
         // 代码块样式
         code {
-            background-color: rgba(var(--focus-ring-rgb), 0.08);
-            border: 1px solid rgba(var(--focus-ring-rgb), 0.18);
-            padding: 0.2rem 0.4rem;
-            border-radius: 3px;
+            background-color: rgba(var(--focus-ring-rgb), 0.07);
+            border: 1px solid rgba(var(--focus-ring-rgb), 0.15);
+            padding: 0.15rem 0.38rem;
+            border-radius: 5px;
             font-family: 'Consolas', 'Monaco', 'SF Mono', 'Cascadia Code', monospace;
-            font-size: 0.9em;
+            font-size: 0.88em;
             color: var(--c-code);
         }
 
@@ -686,7 +667,7 @@
 
             .code-tabs__nav {
                 position: absolute;
-                top: 0.5rem;
+                top: 0.34rem;
                 left: 0.75rem;
                 right: 6rem;
                 display: flex;
@@ -735,8 +716,9 @@
 
             .highlight {
                 background-color: var(--code-bg);
+                border: 1px solid var(--code-panel-border);
                 box-shadow: var(--code-shadow);
-                padding: 3rem 0 0;
+                padding: 2.5rem 0 0;
                 border-radius: var(--border-radius);
                 overflow: hidden;
                 position: relative;
@@ -748,7 +730,7 @@
                     top: 0;
                     left: 0;
                     right: 0;
-                    height: 3rem;
+                    height: 2.5rem;
                     background: var(--code-panel-top);
                     border-radius: var(--border-radius) var(--border-radius) 0 0;
                     border-bottom: 1px solid var(--code-panel-border);
@@ -759,32 +741,32 @@
                 &::after {
                     content: '';
                     position: absolute;
-                    top: 1rem;
+                    top: 0.88rem;
                     left: 1rem;
-                    width: 12px;
-                    height: 12px;
+                    width: 10px;
+                    height: 10px;
                     background: var(--code-window-red);
                     border-radius: 50%;
                     box-shadow:
-                        22px 0 0 var(--code-window-amber),
-                        44px 0 0 var(--code-window-green),
-                        0 0 0 1px rgba(0, 0, 0, 0.2),
-                        22px 0 0 1px rgba(0, 0, 0, 0.2),
-                        44px 0 0 1px rgba(0, 0, 0, 0.2);
+                        18px 0 0 var(--code-window-amber),
+                        36px 0 0 var(--code-window-green),
+                        0 0 0 1px rgba(0, 0, 0, 0.06),
+                        18px 0 0 1px rgba(0, 0, 0, 0.06),
+                        36px 0 0 1px rgba(0, 0, 0, 0.06);
                     z-index: 2;
                 }
 
                 // 文件类型标签
                 .lang-label {
                     position: absolute;
-                    top: 0.75rem;
+                    top: 0.58rem;
                     left: 50%;
                     transform: translateX(-50%);
                     color: var(--code-label);
-                    font-size: 0.9rem;
-                    font-weight: 500;
+                    font-size: 0.78rem;
+                    font-weight: 600;
                     text-transform: uppercase;
-                    letter-spacing: 0.5px;
+                    letter-spacing: 0.06em;
                     z-index: 2;
                     background: none;
                     border: none;
@@ -795,13 +777,13 @@
                 // 复制按钮
                 .copy-btn {
                     position: absolute;
-                    top: 0.5rem;
-                    right: 0.75rem;
+                    top: 0.38rem;
+                    right: 0.65rem;
                     background: var(--code-control-bg);
                     border: 1px solid var(--code-control-border);
-                    border-radius: 7px;
+                    border-radius: 6px;
                     color: var(--code-control-text);
-                    padding: 0.5rem 0.4rem 0.6rem 0.5rem;
+                    padding: 0.28rem 0.58rem;
                     font-size: 0.75rem;
                     cursor: pointer;
                     transition: all 0.2s ease;
@@ -1290,9 +1272,7 @@ html[data-theme="reading"] {
         height: 50px;
         font-size: 1.2rem;
         cursor: pointer;
-        box-shadow:
-            0 8px 20px -14px rgba(0, 0, 0, 0.42),
-            0 3px 6px -4px rgba(0, 0, 0, 0.28);
+        box-shadow: var(--shadow-soft);
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         display: flex;
         align-items: center;
@@ -1318,9 +1298,7 @@ html[data-theme="reading"] {
             border-color: var(--floating-button-hover-border);
             color: var(--floating-button-hover-icon);
             transform: translateY(-2px) scale(1.02);
-            box-shadow:
-                0 12px 24px -14px rgba(0, 0, 0, 0.44),
-                0 6px 12px -10px rgba(var(--focus-ring-rgb), 0.24);
+            box-shadow: var(--shadow-strong);
         }
 
         &.playing {

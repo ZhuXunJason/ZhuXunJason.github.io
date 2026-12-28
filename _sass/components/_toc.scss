@@ -241,7 +241,7 @@
         background: var(--floating-button-bg);
         color: var(--floating-button-icon);
         border: 1px solid var(--floating-button-border);
-        box-shadow: 0 8px 20px -14px rgba(0, 0, 0, .42), 0 3px 6px -4px rgba(0, 0, 0, .28);
+        box-shadow: var(--shadow-soft);
         font-size: 1.1rem;
         cursor: pointer;
         text-decoration: none;
@@ -263,7 +263,7 @@
             border-color: var(--floating-button-hover-border);
             color: var(--floating-button-hover-icon);
             transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .44), 0 6px 12px -10px rgba(var(--focus-ring-rgb), .24);
+            box-shadow: var(--shadow-strong);
         }
 
         &.is-disabled {

@@ -20,12 +20,12 @@ body.home-page::before {
  * -------------------------------------------------- */
 .switch {
     margin: 28px auto 18px;
-    background: linear-gradient(180deg, rgba(var(--surface-glass-rgb), .86), rgba(var(--surface-glass-rgb), .72));
+    background: var(--switch-track-bg);
     border: 1px solid var(--surface-border);
     border-radius: 999px;
-    padding: 6px;
+    padding: 4px;
     width: fit-content;
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--light-shadow);
     position: relative;
 }
 
@@ -34,36 +34,48 @@ body.home-page::before {
     border: 0;
     background: transparent;
     color: var(--muted);
-    padding: 8px 16px;
+    padding: 7px 18px;
+    line-height: 1.35;
     border-radius: 999px;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 550;
     letter-spacing: .22px;
-    transition: color .2s ease, transform .2s ease;
+    transition: color .25s ease;
     position: relative;
     z-index: 1;
 }
 
 .switch button.active {
-    color: var(--c-link);
-    transform: translateY(-1px);
+    color: var(--switch-active-text);
+    font-weight: 600;
+    transform: none;
 }
 
 .switch__thumb {
     position: absolute;
-    top: 6px;
-    left: 6px;
-    height: calc(100% - 12px);
+    top: 4px;
+    left: 4px;
+    height: calc(100% - 8px);
     width: var(--thumb-w, 50%);
     transform: translateX(var(--thumb-x, 0));
-    background: linear-gradient(180deg,
-        rgba(var(--focus-ring-rgb), .14) 0%,
-        rgba(var(--focus-ring-rgb), .08) 100%);
-    border: 1px solid rgba(var(--focus-ring-rgb), .24);
+    background: var(--switch-thumb-bg);
+    border: 1px solid var(--switch-thumb-border);
     border-radius: 999px;
-    box-shadow: 0 4px 12px -10px rgba(var(--focus-ring-rgb), .28);
-    transition: transform .35s cubic-bezier(.2, .8, .2, 1), width .3s ease;
+    box-shadow: var(--switch-thumb-shadow);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), width .3s ease, background .28s ease, border-color .28s ease, box-shadow .28s ease;
     z-index: 0;
+}
+
+.switch:has(button[data-target="life"].active) {
+    .switch__thumb {
+        background: var(--switch-life-thumb-bg);
+        border-color: var(--switch-life-thumb-border);
+        box-shadow: var(--switch-life-thumb-shadow);
+    }
+
+    button.active {
+        color: var(--switch-life-text);
+    }
 }
 
 /* 全部文章入口（文章区块右上角）
@@ -79,8 +91,8 @@ body.home-page::before {
     gap: .4rem;
     padding: .25rem 0;
     font-size: .9rem;
-    font-weight: 600;
-    color: var(--c-link);
+    font-weight: 500;
+    color: var(--archive-link-color);
     background: none;
     border: 0;
     border-radius: 0;
@@ -94,7 +106,7 @@ body.home-page::before {
     }
 
     &:hover {
-        color: var(--c-link-hover);
+        color: var(--c-link);
         background: none;
         border: 0;
         box-shadow: none;
@@ -140,7 +152,7 @@ body.home-page::before {
         min-height: 1.5em;
         padding: .1em .2em .25em;
         margin-bottom: -.15em;
-        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        background: var(--hero-title-gradient);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -244,10 +256,6 @@ body.home-page::before {
         &.appearing {
             animation: homeCardEnter .5s ease backwards;
             animation-delay: var(--d, 0ms);
-        }
-
-        .post-tag {
-            opacity: .92;
         }
     }
 }

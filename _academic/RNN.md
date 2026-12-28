@@ -6,7 +6,7 @@ tags:
   - 学习笔记
   - 深度学习(DL)
 date: 2026-05-18
-featured_image: /assets/images/rnn.jpg
+featured_image: /assets/images/academic/rnn.jpg
 excerpt: 循环神经网络 (Recurrent Neural Network, RNN) 是一种适合处理序列数据的神经网络，能够利用历史信息建模时序依赖。
 math: true
 ---

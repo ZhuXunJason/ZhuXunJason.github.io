@@ -85,10 +85,12 @@
 @mixin glass-panel {
     background: linear-gradient(180deg,
         rgba(var(--surface-glass-rgb), .86) 0%,
-        rgba(var(--surface-glass-rgb), .72) 100%);
+        rgba(var(--surface-glass-rgb), .76) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--surface-border);
     border-radius: calc(var(--border-radius) + 8px);
-    box-shadow: var(--shadow-strong);
+    box-shadow: var(--shadow-soft);
     position: relative;
     overflow: hidden;
 
@@ -99,11 +101,7 @@
         left: 0;
         right: 0;
         height: 1px;
-        background: linear-gradient(90deg,
-            transparent,
-            rgba(var(--focus-ring-rgb), .3) 22%,
-            rgba(var(--focus-ring-rgb), .12) 78%,
-            transparent);
+        background: var(--accent-line-gradient);
     }
 }
 

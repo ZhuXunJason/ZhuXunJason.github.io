@@ -6,7 +6,7 @@ tags:
   - 学习笔记
   - 机器学习(ML)
 date: 2026-12-18
-featured_image: /assets/images/ensemble.jpg
+featured_image: /assets/images/academic/ensemble-learning.jpg
 excerpt: 集成学习（Ensemble Learning）通过组合多个基础模型来进行更好的预测，能降低单模型过拟合、偏差或方差带来的风险
 math: true
 ---

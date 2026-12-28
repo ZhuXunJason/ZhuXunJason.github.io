@@ -122,13 +122,11 @@
         &:hover {
             background: var(--surface-highlight);
             color: var(--c-link);
-            transform: scale(1.02);
         }
 
         &.selected {
-            background: linear-gradient(90deg, rgba(var(--focus-ring-rgb), .18), rgba(var(--focus-ring-rgb), .06));
+            background: var(--pill-active-bg);
             color: var(--c-link);
-            transform: scale(1.02);
         }
 
         .search-result-title {
@@ -162,20 +160,21 @@
                 background: var(--tag-academic-bg);
                 border-color: var(--tag-academic-border);
                 color: var(--tag-academic-text);
-                font-weight: 650;
+                font-weight: 600;
             }
 
             &.life {
                 background: var(--tag-life-bg);
                 border-color: var(--tag-life-border);
                 color: var(--tag-life-text);
-                font-weight: 650;
+                font-weight: 600;
             }
 
             &.tier-2 {
                 background: var(--tag-t2-bg);
                 border-color: var(--tag-t2-border);
                 color: var(--tag-t2-text);
+                font-weight: 550;
             }
 
             &.tier-3,
@@ -183,19 +182,9 @@
                 background: var(--tag-t3-bg);
                 border-color: var(--tag-t3-border);
                 color: var(--tag-t3-text);
-                border-radius: 5px;
-                padding: 0.12rem 0.44rem;
-                font-weight: 550;
-
-                &::before {
-                    content: '';
-                    width: 3.5px;
-                    height: 3.5px;
-                    border-radius: 50%;
-                    background: currentColor;
-                    opacity: .75;
-                    flex-shrink: 0;
-                }
+                border-radius: 999px;
+                padding: 0.14rem 0.50rem;
+                font-weight: 520;
             }
         }
 

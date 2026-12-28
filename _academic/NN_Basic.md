@@ -6,7 +6,7 @@ tags:
   - 学习笔记
   - 深度学习(DL)
 date: 2025-08-19
-featured_image: /assets/images/neuron.jpg
+featured_image: /assets/images/academic/nn-basic.jpg
 excerpt: 神经网络(Neural Network)通过模仿生物神经元协同工作的方式来处理复杂问题
 math: true
 ---

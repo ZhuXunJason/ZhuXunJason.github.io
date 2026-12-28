@@ -9,25 +9,25 @@ html[data-theme="light"] {
 
     --text-color: var(--c-text-1);
     --text-light: var(--c-text-3);
-    --card-bg: var(--surface-2);
+    --card-bg: var(--surface-3);
     --border-color: var(--surface-border);
     --shadow: var(--shadow-soft);
-    --light-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+    --light-shadow: 0 1px 3px rgba(15, 23, 42, .04), 0 4px 12px -4px rgba(15, 23, 42, .05);
     --border-radius: 12px;
     --transition-fast: all .2s ease-in-out;
     --transition-normal: all .3s ease-in-out;
     --font-primary: 'Kumbh Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     --font-serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", serif;
 
-    --page-grad-1: #f6faff;
-    --page-grad-2: #eef5ff;
-    --page-grad-3: #e7f3ff;
+    --page-grad-1: #f2fafd;
+    --page-grad-2: #f7fbfc;
+    --page-grad-3: #fcf9ef;
     --page-bg-gradient: linear-gradient(120deg, var(--page-grad-1), var(--page-grad-2) 55%, var(--page-grad-3));
-    --blob1-color: rgba(34, 197, 167, .4);
-    --blob2-color: rgba(245, 196, 67, .38);
-    --blob3-color: rgba(56, 189, 248, .36);
-    --swirl-colors: conic-gradient(from 0deg at 50% 50%, rgba(34, 197, 167, .22), rgba(56, 189, 248, .18), rgba(245, 196, 67, .16), rgba(34, 197, 167, .22));
-    --page-swirl-opacity: .16;
+    --blob1-color: rgba(126, 238, 228, .30);
+    --blob2-color: rgba(255, 220, 120, .30);
+    --blob3-color: rgba(33, 167, 207, .16);
+    --swirl-colors: conic-gradient(from 0deg at 50% 50%, rgba(212, 254, 250, .24), rgba(33, 167, 207, .12), rgba(255, 226, 141, .12), rgba(212, 254, 250, .24));
+    --page-swirl-opacity: .12;
     --page-drift-duration: 66s;
     --page-swirl-duration: 220s;
     --g1x: 18%;
@@ -37,8 +37,8 @@ html[data-theme="light"] {
     --g3x: 52%;
     --g3y: 45%;
     --page-noise: none;
-    --page-container-bg: rgba(255, 255, 255, .78);
-    --page-container-border: rgba(255, 255, 255, .28);
+    --page-container-bg: rgba(255, 255, 255, .96);
+    --page-container-border: rgba(148, 163, 184, .18);
 }
 
 html[data-theme="reading"] {

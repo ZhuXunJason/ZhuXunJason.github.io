@@ -6,7 +6,7 @@ tags:
   - 学习笔记
   - 机器学习(ML)
 date: 2026-03-16
-featured_image: /assets/images/gradient-descent.png
+featured_image: /assets/images/academic/ml-basic.jpg
 excerpt: 机器学习(Machine Learning, ML)是人工智能(AI)的一个分支，旨在通过算法和统计模型使计算机系统能够从数据中自动学习和改进性能。
 math: true
 ---

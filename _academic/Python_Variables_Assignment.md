@@ -6,7 +6,7 @@ tags:
   - 编程笔记
   - Python
 date: 2026-10-28
-featured_image: /assets/images/program.jpg
+featured_image: /assets/images/academic/python-variables-assignment.jpg
 excerpt: 理解 Python 的名字绑定、赋值、函数传参与浅深拷贝。
 ---
 
